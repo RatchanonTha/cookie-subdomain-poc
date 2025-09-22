@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Read Cookie</title>
+  </head>
+  <body>
+    <h1>Site B: Reading the Cookie</h1>
+    <p>Cookie value: <span id="cookie-value"></span></p>
+
+    <script>
+      const cookieValue = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith("dark-theme="))
+        ?.split("=")[1];
+
+      document.getElementById("cookie-value").textContent =
+        cookieValue || "Not found.";
+    </script>
+  </body>
+</html>
